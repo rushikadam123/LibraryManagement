@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # Route for USER-SERVICE
+        - id: USER-SERVICE
+          uri: lb://USER-SERVICE  # Load balancing via Eureka
+          predicates:
+            - Path=/user/**
+
+        # Route for ORDER-SERVICE
+        - id: BOOK-SERVICE
+          uri: lb://BOOK-SERVICE  # Load balancing via Eureka
+          predicates:
+            - Path=/book/**
+        - id: BORROWING-SERVICE
+          uri: lb://BORROWING-SERVICE  # Load balancing via Eureka
+          predicates:
+            - Path=/borrow/**
+        - id: NOTIFICATION-SERVICE
+          uri: lb://NOTIFICATION-SERVICE  # Load balancing via Eureka
+          predicates:
+            - Path=/notification/**
+
+
+
+
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka  # Eureka server URL
+    fetch-registry: true
+    register-with-eureka: true
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.cloud.gateway: DEBUG  # Enable detailed logs for debugging routing issues
+    org.springframework.web: DEBUG  # This will capture web-related logs
+

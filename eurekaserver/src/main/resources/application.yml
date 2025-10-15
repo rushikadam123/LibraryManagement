@@ -1,0 +1,15 @@
+server:
+  port: 8761
+
+eureka:
+  client:
+    registerWithEureka: false
+    fetchRegistry: false
+  instance:
+    hostname: localhost
+    prefer-ip-address: true  # Use the IP address for registration instead of hostname
+
+
+spring:
+  application:
+    name: eureka-server
